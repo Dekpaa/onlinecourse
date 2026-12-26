@@ -1,0 +1,11 @@
+{% extends "onlinecourse/base.html" %}
+{% block content %}
+<h1>Courses</h1>
+<div class="list-group">
+  {% for course in courses %}
+    <a class="list-group-item list-group-item-action" href="{% url 'onlinecourse:course_details' course.id %}">{{ course.name }}</a>
+  {% empty %}
+    <p>No courses yet. Run <code>python manage.py seed_demo</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

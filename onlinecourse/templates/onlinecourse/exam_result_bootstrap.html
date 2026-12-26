@@ -1,0 +1,28 @@
+{% extends "onlinecourse/base.html" %}
+{% block content %}
+{% if passed %}
+  <div class="alert alert-success"><strong>Congratulations, {{ user.username }}!</strong> You passed the exam with a score of {{ grade }}/100.</div>
+{% else %}
+  <div class="alert alert-danger">You scored {{ grade }}/100, which is below the pass mark.</div>
+{% endif %}
+<h2 class="h4">Exam results for {{ course.name }}</h2>
+{% for question in questions %}
+  <div class="card mb-3">
+    <div class="card-header">{{ question.question_text }}</div>
+    <ul class="list-group list-group-flush">
+      {% for choice in question.choice_set.all %}
+        {% if choice.is_correct and choice.id in selected_ids %}
+          <li class="list-group-item list-group-item-success">Correct answer: {{ choice.choice_text }}</li>
+        {% elif choice.is_correct %}
+          <li class="list-group-item list-group-item-warning">Not selected: {{ choice.choice_text }}</li>
+        {% elif choice.id in selected_ids %}
+          <li class="list-group-item list-group-item-danger">Wrong answer: {{ choice.choice_text }}</li>
+        {% else %}
+          <li class="list-group-item">{{ choice.choice_text }}</li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}
+<a class="btn btn-outline-primary" href="{% url 'onlinecourse:course_details' course.id %}">Retake exam</a>
+{% endblock %}
